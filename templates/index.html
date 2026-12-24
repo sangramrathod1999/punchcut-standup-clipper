@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punchcut · Stand-up clipper</title>
+<link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/style.css">
+<script src="/static/studio.js" defer></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a class="brand" href="#studio"><img src="/static/logo.svg" width="38" alt="">Punchcut</a>
+<nav><a href="#studio" id="studio"><i data-i="studio"></i>Studio</a><a href="#library" id="library"><i data-i="library"></i>Library</a></nav>
+<div class="right"><span class="local"><b></b>Local mode</span><button id="help" class="plain" aria-label="Help" title="How it works"><i data-i="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="create">
+<div class="hero" id="drop">
+<div id="ready">
+<h1>Clip your set<span>.</span></h1>
+<p>Turn a stand-up video into shareable vertical clips.</p>
+<div class="actions"><button id="upload" class="primary"><i data-i="upload"></i>Upload video</button><button id="link" class="secondary"><i data-i="link"></i>Paste link</button></div>
+<div class="tip">or drag and drop a video here</div>
+</div>
+<div id="progress" hidden aria-live="polite">
+<div id="source"></div><h2 id="label"></h2><progress max="100"></progress><p id="note"></p>
+<div class="actions"><button class="secondary" id="cancel">Cancel</button><button id="again" class="primary">New video</button><a class="secondary btn" id="zip" download><i data-i="download"></i>Download all</a></div>
+</div>
+</div>
+<div id="settings">
+<label><i data-i="stack"></i><span>Clip count<strong id="countText">Auto</strong></span><i data-i="down"></i><select id="count" aria-label="Clip count"><option value="0">Auto</option></select></label>
+<label><i data-i="clock"></i><span>Clip length<strong id="lengthText">25–60 sec</strong></span><i data-i="down"></i><select id="length" aria-label="Clip length"><option value="short">12–25 sec</option><option value="medium" selected>25–60 sec</option><option value="long">45–90 sec</option></select></label>
+<label><i data-i="frame"></i><span>Framing<strong id="frameText">9:16 · Auto</strong></span><i data-i="down"></i><select id="frame" aria-label="Framing"><option value="motion">9:16 · Auto</option><option value="center">9:16 · Center</option><option value="fit">9:16 · Fit full video</option></select></label>
+<label><i data-i="cc"></i><span>Subtitles<strong id="captionsText">From source</strong></span><i data-i="down"></i><select id="captions" aria-label="Subtitles"><option value="auto">From source</option><option value="file">Add SRT / VTT…</option><option value="off">Off</option></select></label>
+</div>
+<input type="file" id="video" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v" hidden><input type="file" id="subs" accept=".srt,.vtt" hidden>
+</section>
+<section class="collection">
+<div class="row"><h2 id="heading">Recent clips</h2><div class="tools"><a id="more" href="#library">View all <i data-i="arrow"></i></a><button class="plain" id="folder" hidden><i data-i="folder"></i>Open exports</button></div></div>
+<div id="filters" hidden><input id="search" type="search" placeholder="Search clips or videos" aria-label="Search clips or videos"><select id="batch" aria-label="Source video"></select><a id="getBatch" class="btn purple" download hidden>Download batch</a></div>
+<div id="grid"></div>
+</section>
+</main>
+<dialog id="urlBox"><form id="urlForm">
+<div class="row"><h2>Paste a video link</h2><button type="button" class="plain close" aria-label="Close"><i data-i="x"></i></button></div>
+<p>Use a public video URL or a direct media link.</p>
+<input name="url" id="url" type="url" required placeholder="https://…" aria-label="Video link">
+<button class="purple" type="submit">Start clipping <i data-i="arrow"></i></button>
+</form></dialog>
+<dialog id="guide">
+<div class="row"><h2>How Punchcut works</h2><button class="plain close" aria-label="Close"><i data-i="x"></i></button></div>
+<h3>1. Choose your settings</h3><p>Set a target length and number of clips before uploading. Short recordings may yield fewer clips. Auto framing follows the main area of movement. Fit keeps the entire shot inside a vertical frame.</p>
+<h3>2. Upload or paste a link</h3><p>Clipping starts as soon as you select a file or submit a link. Use MP4, MOV, MKV, WebM, M4V or AVI under 8 GB. Only use videos you have permission to clip.</p>
+<h3>3. Review and export</h3><p>Clips are ranked using pauses and changes in crowd sound. Open a clip to preview it, edit its post or download it. Use Library to find older batches.</p>
+<h3>Local processing, no AI</h3><p>Word captions use existing subtitle cues, with approximate word timing. Add an SRT or VTT before choosing your video for more specific titles. Without subtitles, titles use the source name. Only link downloads need internet.</p>
+</dialog>
+<dialog id="detail"><div class="split">
+<video id="player" controls playsinline preload="metadata"></video>
+<form id="metadata">
+<div class="row"><h2>Clip details</h2><button class="plain close" type="button" aria-label="Close"><i data-i="x"></i></button></div>
+<p id="details"></p><label>Title<input name="title" required maxlength="160" id="title"></label>
+<label>Description<textarea id="description" name="description" rows="5" maxlength="3000"></textarea></label>
+<div class="row"><button type="button" id="copy" class="plain"><i data-i="copy"></i>Copy post</button><button type="submit" class="purple">Save changes</button></div>
+<a id="download" class="btn" download><i data-i="download"></i>Download MP4</a>
+</form></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
