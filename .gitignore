@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/*.py
+!/*.pyw
+!/*.ps1
+!/*.md
+!/requirements.txt
+!/static/
+!/static/*.js
+!/static/*.css
+!/static/*.svg
+!/static/*.ico
+!/templates/
+!/templates/*.html
+!/tests/
+!/tests/*.py
